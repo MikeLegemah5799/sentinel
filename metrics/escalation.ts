@@ -5,7 +5,7 @@
 // citation extraction, ...) stays in each metric's own file — this file only
 // owns the plumbing that would otherwise be duplicated between them.
 
-import type { DecidedBy, MetricPolicy, OnTimeout, Outcome, Verdict } from "../contracts/types.js";
+import type { DecidedBy, MetricPolicy, OnTimeout, Outcome, Verdict } from "../contracts/types";
 
 export type ScoreDirection = "higher_is_worse" | "higher_is_better";
 

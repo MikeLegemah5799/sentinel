@@ -3,7 +3,7 @@
 // separate file (not built in this pass); swapping it in should touch one
 // file (wherever a metric's deps are wired up), not these definitions.
 
-import type { ContextItem } from "../contracts/types.js";
+import type { ContextItem } from "../contracts/types";
 
 export interface JudgeVerdict {
   /** 0-1, same direction as the calling metric's score. */

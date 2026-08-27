@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TenantPolicy, Verdict } from "../contracts/types.js";
-import { buildEvaluationResult } from "./scoring.js";
+import type { TenantPolicy, Verdict } from "../contracts/types";
+import { buildEvaluationResult } from "./scoring";
 
 function verdict(overrides: Partial<Verdict>): Verdict {
   return {

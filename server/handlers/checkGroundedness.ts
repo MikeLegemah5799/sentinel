@@ -3,13 +3,13 @@
 // function, no transport imports.
 
 import { randomUUID } from "node:crypto";
-import { evaluationResultSchema, scoringRequestSchema } from "../../contracts/schemas.js";
-import type { EvaluationResult } from "../../contracts/types.js";
-import type { GroundednessJudge } from "../../judges/types.js";
-import { evaluateGroundedness } from "../../metrics/groundedness.js";
-import type { PolicyRegistry } from "../../policy/registry.js";
-import { buildEvaluationResult } from "../scoring.js";
-import { MetricDisabledError, TenantNotProvisionedError } from "./errors.js";
+import { evaluationResultSchema, scoringRequestSchema } from "../../contracts/schemas";
+import type { EvaluationResult } from "../../contracts/types";
+import type { GroundednessJudge } from "../../judges/types";
+import { evaluateGroundedness } from "../../metrics/groundedness";
+import type { PolicyRegistry } from "../../policy/registry";
+import { buildEvaluationResult } from "../scoring";
+import { MetricDisabledError, TenantNotProvisionedError } from "./errors";
 
 export interface CheckGroundednessDeps {
   policyRegistry: PolicyRegistry;

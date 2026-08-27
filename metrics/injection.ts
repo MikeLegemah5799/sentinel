@@ -16,9 +16,9 @@
 // was resisted, or response phrasing that merely looks compliance-flavored)
 // and escalates. Neither firing is a confident pass.
 
-import type { ContextItem, MetricPolicy, Verdict } from "../contracts/types.js";
-import type { InjectionJudge } from "../judges/types.js";
-import { buildTimeoutFallback, callJudgeWithTimeout, finalizeVerdict } from "./escalation.js";
+import type { ContextItem, MetricPolicy, Verdict } from "../contracts/types";
+import type { InjectionJudge } from "../judges/types";
+import { buildTimeoutFallback, callJudgeWithTimeout, finalizeVerdict } from "./escalation";
 
 export const INJECTION_METRIC_VERSION = "1.0.0";
 

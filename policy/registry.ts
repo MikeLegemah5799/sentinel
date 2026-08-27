@@ -4,7 +4,7 @@
 // same PolicyRegistry interface, and nothing else in the codebase should
 // need to change when that lands.
 
-import type { TenantPolicy } from "../contracts/types.js";
+import type { TenantPolicy } from "../contracts/types";
 
 export interface PolicyRegistry {
   getPolicy(tenantId: string): TenantPolicy | undefined;

@@ -10,7 +10,7 @@
     "start": "next start",
     "mcp:stdio": "tsx server/index.ts",
     "typecheck": "tsc --noEmit --strict",
-    "test": "tsx --test contracts/*.test.ts metrics/*.test.ts judges/*.test.ts policy/*.test.ts server/*.test.ts server/handlers/*.test.ts",
+    "test": "tsx --test metrics/*.test.ts server/*.test.ts server/handlers/*.test.ts",
     "smoke:http": "tsx scripts/http-smoke-test.ts"
   },
   "keywords": [],

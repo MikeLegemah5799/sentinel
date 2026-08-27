@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildTimeoutFallback, callJudgeWithTimeout, deriveOutcome } from "./escalation.js";
+import { buildTimeoutFallback, callJudgeWithTimeout, deriveOutcome } from "./escalation";
 
 // This is the test the spec calls for explicitly: score direction is
 // metric-specific, and getting the comparison backwards makes a metric

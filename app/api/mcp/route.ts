@@ -3,12 +3,12 @@
 // deploy target — all the actual logic lives in server/handlers/.
 
 import { createMcpHandler, withMcpAuth } from "mcp-handler";
-import { scoringRequestSchema } from "../../../contracts/schemas.js";
-import { stubGroundednessJudge, stubInjectionJudge } from "../../../judges/stub.js";
-import { seedLocalDevRegistry } from "../../../policy/registry.js";
-import { checkGroundedness } from "../../../server/handlers/checkGroundedness.js";
-import { flagInjection } from "../../../server/handlers/flagInjection.js";
-import { verifyBearerToken } from "../../../server/http/auth.js";
+import { scoringRequestSchema } from "../../../contracts/schemas";
+import { stubGroundednessJudge, stubInjectionJudge } from "../../../judges/stub";
+import { seedLocalDevRegistry } from "../../../policy/registry";
+import { checkGroundedness } from "../../../server/handlers/checkGroundedness";
+import { flagInjection } from "../../../server/handlers/flagInjection";
+import { verifyBearerToken } from "../../../server/http/auth";
 
 const policyRegistry = seedLocalDevRegistry();
 

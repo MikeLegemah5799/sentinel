@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { ContextItem, MetricPolicy } from "../contracts/types.js";
-import type { GroundednessJudge } from "../judges/types.js";
-import { evaluateGroundedness, extractCitations, tokenize } from "./groundedness.js";
+import type { ContextItem, MetricPolicy } from "../contracts/types";
+import type { GroundednessJudge } from "../judges/types";
+import { evaluateGroundedness, extractCitations, tokenize } from "./groundedness";
 
 function policy(overrides: Partial<MetricPolicy> = {}): MetricPolicy {
   return {
@@ -172,7 +172,7 @@ test("judge timeout with fail_open falls back without blocking", async () => {
 });
 
 test("consistency: every return path produces a well-formed Verdict for the groundedness metric", async () => {
-  const cases: Array<Promise<import("../contracts/types.js").Verdict>> = [
+  const cases: Array<Promise<import("../contracts/types").Verdict>> = [
     evaluateGroundedness(
       { response: "Section 4 covers refunds within 14 days.", context: ctx("Section 4 covers refunds within 14 days.") },
       policy(),

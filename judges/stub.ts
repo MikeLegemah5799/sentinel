@@ -9,7 +9,7 @@ import type {
   GroundednessJudgeVerdict,
   InjectionJudge,
   JudgeVerdict,
-} from "./types.js";
+} from "./types";
 
 const STUB_PROVIDER = "stub";
 const STUB_MODEL = "pattern-overlap-v1";

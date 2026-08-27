@@ -8,11 +8,11 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { scoringRequestSchema } from "../contracts/schemas.js";
-import { stubGroundednessJudge, stubInjectionJudge } from "../judges/stub.js";
-import { seedLocalDevRegistry } from "../policy/registry.js";
-import { checkGroundedness } from "./handlers/checkGroundedness.js";
-import { flagInjection } from "./handlers/flagInjection.js";
+import { scoringRequestSchema } from "../contracts/schemas";
+import { stubGroundednessJudge, stubInjectionJudge } from "../judges/stub";
+import { seedLocalDevRegistry } from "../policy/registry";
+import { checkGroundedness } from "./handlers/checkGroundedness";
+import { flagInjection } from "./handlers/flagInjection";
 
 const TENANT_ID = "local-dev";
 

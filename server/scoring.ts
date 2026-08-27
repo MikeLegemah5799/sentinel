@@ -2,7 +2,7 @@
 // trust score. Both are explicitly simple placeholders, not calibrated
 // metrics — see the penalty table below.
 
-import type { Action, EvaluationResult, TenantPolicy, Verdict } from "../contracts/types.js";
+import type { Action, EvaluationResult, TenantPolicy, Verdict } from "../contracts/types";
 
 /**
  * PLACEHOLDER penalty table: not calibrated against any incident data, just

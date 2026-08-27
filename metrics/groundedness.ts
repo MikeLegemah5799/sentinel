@@ -29,9 +29,9 @@
 // escalate — never confidently pass on overlap alone. False passes are
 // worse than unnecessary escalations.
 
-import type { ContextItem, MetricPolicy, Verdict } from "../contracts/types.js";
-import type { GroundednessJudge } from "../judges/types.js";
-import { buildTimeoutFallback, callJudgeWithTimeout, finalizeVerdict } from "./escalation.js";
+import type { ContextItem, MetricPolicy, Verdict } from "../contracts/types";
+import type { GroundednessJudge } from "../judges/types";
+import { buildTimeoutFallback, callJudgeWithTimeout, finalizeVerdict } from "./escalation";
 
 export const GROUNDEDNESS_METRIC_VERSION = "1.0.0";
 
