@@ -1,0 +1,36 @@
+{
+  "name": "sentinel",
+  "version": "0.1.0",
+  "description": "MCP server that scores AI agent responses before they reach a user.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "mcp:stdio": "tsx server/index.ts",
+    "typecheck": "tsc --noEmit --strict",
+    "test": "tsx --test contracts/*.test.ts metrics/*.test.ts judges/*.test.ts policy/*.test.ts server/*.test.ts server/handlers/*.test.ts",
+    "smoke:http": "tsx scripts/http-smoke-test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.121.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "mcp-handler": "^2.1.1",
+    "next": "^16.3.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3"
+  }
+}

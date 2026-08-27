@@ -1,0 +1,45 @@
+:root {
+  --bg: #0a0b0f;
+  --panel: #111319;
+  --panel-alt: #0d0e13;
+  --border: #23262f;
+  --border-soft: #1a1c24;
+  --text: #e6e8ee;
+  --text-dim: #8b8f9c;
+  --text-faint: #5b5f6b;
+  --accent: #5eead4;
+  --accent-strong: #22d3ee;
+  --logo: #6f6cf0;
+  --green: #4ade80;
+  --green-bg: rgba(74, 222, 128, 0.12);
+  --green-border: rgba(74, 222, 128, 0.35);
+  --red: #f87171;
+  --red-bg: rgba(248, 113, 113, 0.08);
+  --red-border: rgba(248, 113, 113, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+main {
+  padding: 40px;
+}
+
+a {
+  color: var(--accent);
+}
