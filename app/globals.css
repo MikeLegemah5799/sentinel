@@ -16,6 +16,10 @@
   --red: #f87171;
   --red-bg: rgba(248, 113, 113, 0.08);
   --red-border: rgba(248, 113, 113, 0.45);
+  --yellow:  #ffd866;
+  --pink:    #ff6188;
+  --purple:  #ab9df2;
+  --orange:  #fc9867;
 }
 
 * {

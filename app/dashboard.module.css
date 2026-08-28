@@ -42,7 +42,7 @@
 .brandSub {
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: var(--text-faint);
+  color: var(--yellow);
   margin-top: 2px;
 }
 
@@ -55,8 +55,8 @@
 .pill {
   font-size: 10.5px;
   letter-spacing: 0.03em;
-  color: var(--text-dim);
-  border: 1px solid var(--border);
+  color: var(--purple);
+  border: 1px solid var(--purple);
   border-radius: 999px;
   padding: 5px 12px;
   display: flex;
@@ -69,8 +69,23 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--green);
   display: inline-block;
+}
+
+.dotConnected {
+  composes: dot;
+  background: var(--green);
+}
+
+.dotChecking {
+  composes: dot;
+  background: var(--text-faint);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.dotDisconnected {
+  composes: dot;
+  background: var(--red);
 }
 
 /* ---------- toolbar ---------- */
@@ -95,9 +110,9 @@
   border-radius: 6px;
   padding: 9px 16px;
   cursor: pointer;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent);
   background: transparent;
-  color: var(--text);
+  color: var(--accent);
   transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
@@ -179,18 +194,18 @@
 .colTitle {
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--text-dim);
+  color: var(--orange);
   font-weight: 600;
 }
 
 .colMeta {
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: var(--text-faint);
+  color: var(--yellow);
 }
 
 .emptyState {
-  color: var(--text-faint);
+  color: var(--text);
   font-size: 12px;
   padding: 40px 4px;
   line-height: 1.7;

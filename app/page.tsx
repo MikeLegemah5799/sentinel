@@ -15,6 +15,7 @@ import styles from "./dashboard.module.css";
 
 type Phase = "idle" | "running" | "complete";
 type CheckStatus = "idle" | "pass" | "fail";
+type ConnectionStatus = "checking" | "connected" | "disconnected";
 
 interface ChecksState {
   groundedness: { status: CheckStatus; latencyMs: number };
@@ -41,6 +42,7 @@ interface LogLine {
 }
 
 const TOTAL_TURNS = 4;
+const CONNECTION_POLL_MS = 20000;
 
 const USER_TEXT: Record<number, string> = {
   1: "Pull the latest incident report and summarize root cause for the client update.",
@@ -103,11 +105,37 @@ export default function Home() {
   const [catches, setCatches] = useState(0);
   const [log, setLog] = useState<LogLine[]>([]);
   const [avgLatency, setAvgLatency] = useState<number | null>(null);
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("checking");
   const logRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [log]);
+
+  // Real connectivity probe: /api/mcp-status performs an actual MCP
+  // initialize + tools/list handshake against the live route handler and
+  // reports whether it succeeded. Polled periodically so the pill reflects
+  // the server's current state, not just its state at page load.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function probe() {
+      try {
+        const res = await fetch("/api/mcp-status");
+        const data: { connected: boolean } = await res.json();
+        if (!cancelled) setConnectionStatus(data.connected ? "connected" : "disconnected");
+      } catch {
+        if (!cancelled) setConnectionStatus("disconnected");
+      }
+    }
+
+    probe();
+    const interval = setInterval(probe, CONNECTION_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
 
   function appendLog(turn: number, tool: string, status: CheckStatus, latencyMs: number) {
     setLog((prev) => [
@@ -208,7 +236,16 @@ export default function Home() {
         </div>
         <div className={styles.headerRight}>
           <span className={styles.pill}>
-            <span className={styles.dot} /> mcp://sentinel-eval · connected
+            <span
+              className={
+                connectionStatus === "connected"
+                  ? styles.dotConnected
+                  : connectionStatus === "checking"
+                    ? styles.dotChecking
+                    : styles.dotDisconnected
+              }
+            />{" "}
+            mcp://sentinel-eval · {connectionStatus === "checking" ? "checking…" : connectionStatus}
           </span>
           <span className={styles.pill}>stateless · 2026-07-28 spec</span>
         </div>
