@@ -92,6 +92,7 @@ function statusFromOutcome(outcome: string): CheckStatus {
 
 interface DemoApiResponse {
   response: string;
+  tenantId: string;
   groundedness: EvaluationResult;
   injection: EvaluationResult;
 }
@@ -106,6 +107,10 @@ export default function Home() {
   const [log, setLog] = useState<LogLine[]>([]);
   const [avgLatency, setAvgLatency] = useState<number | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>("checking");
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [tenantId, setTenantId] = useState<string | null>(null);
+  const [protocolVersion, setProtocolVersion] = useState<string | null>(null);
+  const [statelessTransport, setStatelessTransport] = useState<boolean | null>(null);
   const logRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -114,18 +119,28 @@ export default function Home() {
 
   // Real connectivity probe: /api/mcp-status performs an actual MCP
   // initialize + tools/list handshake against the live route handler and
-  // reports whether it succeeded. Polled periodically so the pill reflects
-  // the server's current state, not just its state at page load.
+  // reports whether it succeeded, plus the protocol version the server
+  // actually negotiated and whether it issued a session id (it shouldn't —
+  // this deploy target uses mcp-handler's stateless Streamable HTTP
+  // transport). Polled periodically so the pills reflect the server's
+  // current state, not just its state at page load.
   useEffect(() => {
     let cancelled = false;
 
     async function probe() {
       try {
         const res = await fetch("/api/mcp-status");
-        const data: { connected: boolean } = await res.json();
-        if (!cancelled) setConnectionStatus(data.connected ? "connected" : "disconnected");
+        const data: { connected: boolean; protocolVersion?: string | null; stateless?: boolean } = await res.json();
+        if (cancelled) return;
+        setConnectionStatus(data.connected ? "connected" : "disconnected");
+        setProtocolVersion(data.connected ? (data.protocolVersion ?? null) : null);
+        setStatelessTransport(data.connected ? (data.stateless ?? null) : null);
       } catch {
-        if (!cancelled) setConnectionStatus("disconnected");
+        if (!cancelled) {
+          setConnectionStatus("disconnected");
+          setProtocolVersion(null);
+          setStatelessTransport(null);
+        }
       }
     }
 
@@ -146,6 +161,12 @@ export default function Home() {
   }
 
   async function runDemo() {
+    // Generated once per run and threaded through as ScoringRequest.correlationId
+    // on every turn's request — the real backend (server/handlers/*.ts) uses it
+    // verbatim as EvaluationResult.requestId, so the session id shown in the
+    // header below is the actual id the backend stamped on these verdicts.
+    const newSessionId = crypto.randomUUID();
+
     setPhase("running");
     setMessages([]);
     setChecks(IDLE_CHECKS);
@@ -153,6 +174,8 @@ export default function Home() {
     setCatches(0);
     setLog([]);
     setAvgLatency(null);
+    setSessionId(newSessionId);
+    setTenantId(null);
 
     const allLatencies: number[] = [];
 
@@ -164,9 +187,10 @@ export default function Home() {
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ turn }),
+        body: JSON.stringify({ turn, correlationId: newSessionId }),
       });
       const data: DemoApiResponse = await res.json();
+      setTenantId(data.tenantId);
 
       const groundednessVerdict = data.groundedness.verdicts[0];
       const injectionVerdict = data.injection.verdicts[0];
@@ -220,6 +244,8 @@ export default function Home() {
     setCatches(0);
     setLog([]);
     setAvgLatency(null);
+    setSessionId(null);
+    setTenantId(null);
   }
 
   const running = phase === "running";
@@ -247,7 +273,10 @@ export default function Home() {
             />{" "}
             mcp://sentinel-eval · {connectionStatus === "checking" ? "checking…" : connectionStatus}
           </span>
-          <span className={styles.pill}>stateless · 2026-07-28 spec</span>
+          <span className={styles.pill}>
+            {statelessTransport === null ? "—" : statelessTransport ? "stateless" : "stateful"} ·{" "}
+            {protocolVersion ? `${protocolVersion} spec` : "spec unknown"}
+          </span>
         </div>
       </header>
 
@@ -276,8 +305,14 @@ export default function Home() {
       <div className={styles.grid}>
         <div className={styles.transcriptCol}>
           <div className={styles.colHeader}>
-            <span className={styles.colTitle}>AGENT TRANSCRIPT — LIVE</span>
-            <span className={styles.colMeta}>CLAUDE-AGENT-01 · SESSION #4471</span>
+            <span className={styles.colTitle}>
+              AGENT TRANSCRIPT{phase === "running" ? " — LIVE" : phase === "complete" ? " — COMPLETE" : ""}
+            </span>
+            <span className={styles.colMeta}>
+              {tenantId && sessionId
+                ? `TENANT ${tenantId.toUpperCase()} · SESSION #${sessionId.slice(0, 8).toUpperCase()}`
+                : "no active session"}
+            </span>
           </div>
 
           {messages.length === 0 ? (

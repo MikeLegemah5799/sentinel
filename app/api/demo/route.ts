@@ -84,6 +84,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unknown turn" }, { status: 400 });
   }
 
+  // The caller's session id is threaded through as the real
+  // ScoringRequest.correlationId — both handlers use it verbatim as
+  // EvaluationResult.requestId (server/handlers/*.ts: `input.correlationId
+  // ?? randomUUID()`), so what the demo page displays as the session id is
+  // literally the id the backend stamped on these verdicts, not a display-only
+  // label invented in the UI.
+  const correlationId = typeof body?.correlationId === "string" ? body.correlationId : undefined;
+  const requestInput = { ...demoTurn, correlationId };
+
   const deps = {
     policyRegistry,
     injectionJudge: stubInjectionJudge,
@@ -91,9 +100,9 @@ export async function POST(req: Request) {
   };
 
   const [groundedness, injection] = await Promise.all([
-    checkGroundedness(demoTurn, TENANT_ID, deps),
-    flagInjection(demoTurn, TENANT_ID, deps),
+    checkGroundedness(requestInput, TENANT_ID, deps),
+    flagInjection(requestInput, TENANT_ID, deps),
   ]);
 
-  return NextResponse.json({ response: demoTurn.response, groundedness, injection });
+  return NextResponse.json({ response: demoTurn.response, tenantId: TENANT_ID, groundedness, injection });
 }

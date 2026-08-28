@@ -24,7 +24,17 @@ export async function GET() {
     client = new Client({ name: "sentinel-status-probe", version: "0.0.1" });
     await client.connect(transport);
     const tools = await client.listTools();
-    return NextResponse.json({ connected: true, toolCount: tools.tools.length });
+    // Both read straight off the real transport after a real handshake:
+    // protocolVersion is whatever the server actually negotiated in its
+    // initialize response, and a stateless server (no Redis, no session
+    // store — see mcp-handler's stateless Streamable HTTP transport) never
+    // issues an Mcp-Session-Id, so sessionId comes back undefined.
+    return NextResponse.json({
+      connected: true,
+      toolCount: tools.tools.length,
+      protocolVersion: transport.protocolVersion ?? null,
+      stateless: transport.sessionId === undefined,
+    });
   } catch (err) {
     return NextResponse.json({
       connected: false,

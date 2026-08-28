@@ -309,7 +309,7 @@
 .trustLabel {
   font-size: 10.5px;
   letter-spacing: 0.08em;
-  color: var(--text-dim);
+  color: var(--pink);
   font-weight: 600;
 }
 
@@ -338,7 +338,7 @@
 .trustCaption {
   margin-top: 10px;
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--accent-strong);
 }
 
 .checkRow {
@@ -366,7 +366,7 @@
 
 .checkTool {
   font-size: 10.5px;
-  color: var(--text-faint);
+  color: var(--accent-strong);
   margin-top: 2px;
 }
 
@@ -439,11 +439,11 @@
   padding: 16px 28px;
   border-top: 1px solid var(--border);
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--accent);
 }
 
 .footer em {
-  color: var(--text-dim);
+  color: var(--pink);
   font-style: normal;
 }
 
