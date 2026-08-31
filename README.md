@@ -7,6 +7,10 @@ calls a Sentinel tool with the response it's about to send plus the context
 it was grounded in; Sentinel returns a verdict the caller can act on —
 allow it, warn, or block it — before the response ever ships.
 
+Free for evaluation, personal, and internal use. Production use requires
+a commercial license — see [`LICENSE.md`](LICENSE.md) and
+[mleg.tech/sentinel](https://mleg.tech) for pricing.
+
 It currently ships two tools:
 
 - **`check_groundedness`** — is this response actually supported by its
@@ -148,6 +152,65 @@ npm run smoke:http # end-to-end proof the HTTP deploy target works: real MCP
                     # client, real Streamable HTTP JSON-RPC, auth included
 ```
 
+## Using this in your own project
+
+Everything above walks through running *this repo's* demo. Adopting
+Sentinel into your own agent is a different, smaller task: you're wiring
+one or two tool calls into a path you already have, not standing up a new
+service.
+
+**The integration point is narrow on purpose.** Wherever your
+agent/orchestrator currently sends a response to a user, add one call
+first:
+
+```ts
+const verdict = await flagInjection({ response, context });
+// or: await checkGroundedness({ response, context })
+
+if (verdict.action === "block") {
+  // don't ship the response — return a fallback or re-generate
+} else if (verdict.action === "warn") {
+  // ship it, but log the verdict for review
+}
+// "allow" → ship as normal
+```
+
+That's the whole contract. Sentinel doesn't need to know anything about
+your agent framework, your model provider, or your orchestration layer —
+it scores a response-plus-context pair and hands back a verdict. If your
+stack can make an MCP tool call (or call the same handlers directly — see
+`server/handlers/`), it can sit in front of Sentinel.
+
+**Steps to adopt it:**
+
+1. Clone the repo and run `npm test` — confirm the escalation ladder
+   behaves as documented against the existing test fixtures before you
+   change anything.
+2. Pick a deploy target: `server/index.ts` (stdio) if your agent runs
+   locally or in a tool like Claude Desktop/Cursor; `app/api/mcp/` (HTTP)
+   if it needs to be called over the network. Both call the same
+   handlers — this is a wiring decision, not an architecture one.
+3. Write your own `TenantPolicy` (`policy/registry.ts`) — decide your
+   thresholds, your judge timeout, and explicitly set `fail_open` vs
+   `fail_closed` for your case. There's no safe default; that's a product
+   decision only you can make for your traffic.
+4. Point the call at your actual response/context shape. If your agent's
+   "context" isn't already a flat list of strings, the contracts layer
+   (`contracts/`) is the place to adapt the shape — not the metrics
+   themselves.
+5. Start in `warn` mode in front of real traffic before you let anything
+   auto-block, the same way you'd roll out any new gate in a production
+   path.
+
+**Licensing note:** the code above is free to use for evaluation,
+personal projects, and internal experimentation. Running Sentinel in
+front of real production traffic requires a commercial license — see
+[`LICENSE.md`](LICENSE.md) for the full terms, and
+[mleg.tech/sentinel](https://mleg.tech) for what's included at each tier
+(free, commercial, and a done-with-you option for teams that want
+production gaps like the Postgres-backed policy registry or a
+model-backed judge built against their own setup).
+
 ## What's a placeholder vs. what's real
 
 - The escalation ladder, policy resolution, and both metrics' detection
@@ -161,3 +224,10 @@ npm run smoke:http # end-to-end proof the HTTP deploy target works: real MCP
   implementations would live, not stubs pretending to work.
 - The only judge implementation is the offline stub. A real model-backed
   judge slots into the same `InjectionJudge`/`GroundednessJudge` interfaces.
+
+## License
+
+Free to use for evaluation, personal projects, and internal
+experimentation. A commercial license is required to run Sentinel in
+production. Full terms in [`LICENSE.md`](LICENSE.md); pricing and tiers
+at [mleg.tech/sentinel](https://mleg.tech).
