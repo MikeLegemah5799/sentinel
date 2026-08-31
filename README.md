@@ -206,7 +206,7 @@ stack can make an MCP tool call (or call the same handlers directly — see
 personal projects, and internal experimentation. Running Sentinel in
 front of real production traffic requires a commercial license — see
 [`LICENSE.md`](LICENSE.md) for the full terms, and
-[mleg.tech/sentinel](https://mleg.tech) for what's included at each tier
+[mleg.tech/sentinel](https://mleg.tech/sentinel) for what's included at each tier
 (free, commercial, and a done-with-you option for teams that want
 production gaps like the Postgres-backed policy registry or a
 model-backed judge built against their own setup).
@@ -230,4 +230,4 @@ model-backed judge built against their own setup).
 Free to use for evaluation, personal projects, and internal
 experimentation. A commercial license is required to run Sentinel in
 production. Full terms in [`LICENSE.md`](LICENSE.md); pricing and tiers
-at [mleg.tech/sentinel](https://mleg.tech).
+at [mleg.tech/sentinel](https://mleg.tech/sentinel).
